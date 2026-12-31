@@ -1,6 +1,9 @@
 # Dependencies
 node_modules/
 
+# Copy of the files that go online (see firebase.json)
+_site/
+
 # Training artifacts
 best-brain-*.json
 training-live*.log
