@@ -19,6 +19,15 @@
 
     canvas { display: block; }
 
+    /* Read aloud by screen readers, not drawn. */
+    .for-screen-readers {
+      position: absolute;
+      width: 1px; height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
     #webgl-canvas {
       position: fixed; top: 0; left: 0;
       width: 100vw; height: 100vh;
@@ -44,8 +53,8 @@
       z-index: 100;
     }
 
-    .control-panel h3 {
-      font-size: 11px;
+    .control-panel h2 {
+      font-size: 12px;
       font-weight: 600;
       text-transform: uppercase;
       color: rgba(180, 220, 255, 0.7);
@@ -58,7 +67,7 @@
     }
 
     .control-group label {
-      font-size: 11px;
+      font-size: 12px;
       color: rgba(150, 180, 220, 0.85);
       display: block;
       margin-bottom: 4px;
@@ -72,7 +81,7 @@
       color: rgba(180, 220, 255, 0.95);
       padding: 5px 8px;
       border-radius: 6px;
-      font-size: 11px;
+      font-size: 12px;
       font-family: 'Monaco', 'Menlo', monospace;
     }
 
@@ -84,7 +93,7 @@
     }
 
     .control-group .val {
-      font-size: 11px;
+      font-size: 12px;
       color: rgba(255, 200, 130, 0.9);
       font-family: 'Monaco', 'Menlo', monospace;
       float: right;
@@ -109,7 +118,7 @@
       color: rgba(255, 200, 150, 0.9);
       padding: 6px 10px;
       border-radius: 6px;
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 600;
       cursor: pointer;
       text-transform: uppercase;
@@ -141,7 +150,7 @@
       color: #000;
       padding: 8px 14px;
       border-radius: 8px;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 600;
       cursor: pointer;
       z-index: 101;
@@ -158,7 +167,7 @@
     .control-panel.hidden + .toggle-btn { display: block; }
 
     .cam-display {
-      font-size: 11px;
+      font-size: 12px;
       color: rgba(150, 180, 220, 0.7);
       padding: 4px 0;
       border-top: 1px solid rgba(100, 150, 220, 0.15);
@@ -173,7 +182,7 @@
     .status-msg {
       margin-top: 10px;
       min-height: 16px;
-      font-size: 11px;
+      font-size: 12px;
       color: rgba(180, 220, 255, 0.75);
     }
 
@@ -185,7 +194,7 @@
       flex-wrap: wrap;
       gap: 6px 14px;
       margin-top: 8px;
-      font-size: 11px;
+      font-size: 12px;
     }
     .panel-links a {
       color: rgba(150, 180, 220, 0.9);
@@ -195,14 +204,16 @@
   </style>
 </head>
 <body>
-  <canvas id="webgl-canvas"></canvas>
-  <canvas id="hud-canvas"></canvas>
+  <main>
+  <h1 class="for-screen-readers">Neuroevolution Racing</h1>
+  <canvas id="webgl-canvas" role="img" aria-label="The race in 3D: cars that neural networks drive around the track"></canvas>
+  <canvas id="hud-canvas" aria-hidden="true"></canvas>
 
   <div class="control-panel" id="control-panel">
-    <h3>Simulation Settings</h3>
+    <h2>Simulation Settings</h2>
 
     <div class="control-group">
-      <label>Track</label>
+      <label for="track-select">Track</label>
       <select id="track-select">
         <option value="monaco">Monaco</option>
         <option value="suzuka">Suzuka</option>
@@ -217,17 +228,17 @@
     </div>
 
     <div class="control-group">
-      <label>Cars <span class="val" id="num-cars-val">30</span></label>
+      <label for="num-cars">Cars <span class="val" id="num-cars-val" aria-hidden="true">30</span></label>
       <input type="range" id="num-cars" min="5" max="100" value="30" step="5">
     </div>
 
     <div class="control-group">
-      <label>Speed <span class="val" id="speed-val">1.0x</span></label>
+      <label for="speed-mult">Speed <span class="val" id="speed-val" aria-hidden="true">1.0x</span></label>
       <input type="range" id="speed-mult" min="0.5" max="3" value="1" step="0.1">
     </div>
 
     <div class="control-group">
-      <label>Mutation Rate <span class="val" id="mutation-val">0.08</span></label>
+      <label for="mutation-rate">Mutation Rate <span class="val" id="mutation-val" aria-hidden="true">0.08</span></label>
       <input type="range" id="mutation-rate" min="0.02" max="0.3" value="0.08" step="0.01">
     </div>
 
@@ -236,7 +247,7 @@
         <input type="checkbox" id="timeout-enabled" checked>
         <span>Timeout (frames)</span>
       </label>
-      <input type="number" id="timeout-duration" min="100" max="5000" value="3500" step="100">
+      <input type="number" id="timeout-duration" aria-label="Timeout in frames" min="100" max="5000" value="3500" step="100">
     </div>
 
     <div class="control-group">
@@ -271,6 +282,7 @@
   </div>
 
   <button class="toggle-btn" id="toggle-panel">Settings</button>
+  </main>
 
   <script type="importmap">
     { "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js" } }

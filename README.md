@@ -131,6 +131,8 @@ Firebase Hosting serves `index.html`, `js/` and `LICENSE` at [race.jafdl.com](ht
 firebase deploy --only hosting --project jafdl-web
 ```
 
+The old address, `aifriend.github.io/f1-neuroevolution`, forwards to it because of the file `CNAME`.
+
 ## Project structure
 
 ```
