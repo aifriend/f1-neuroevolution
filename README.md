@@ -84,7 +84,7 @@ npm install
 
 ### Live training in the browser
 
-Serve the project root with any static server, then open the Monaco URL with default training params. The `fresh=1` param forces a new run, ignoring persisted localStorage state:
+The simulation is online at [race.jafdl.com](https://race.jafdl.com). To run it yourself, serve the project root with any static server, then open the Monaco URL with default training params. The `fresh=1` param forces a new run, ignoring persisted localStorage state:
 
 ```bash
 python3 -m http.server 8000
@@ -121,6 +121,14 @@ npm run train:e2e
 npm test                      # vitest unit tests
 node test-integration.js      # zero-dependency integration suite
 npm run lint                  # eslint
+```
+
+### Publishing
+
+Firebase Hosting serves `index.html`, `js/` and `LICENSE` at [race.jafdl.com](https://race.jafdl.com). The settings are in `firebase.json`, which copies only those files into `_site/` before each upload:
+
+```bash
+firebase deploy --only hosting --project jafdl-web
 ```
 
 ## Project structure

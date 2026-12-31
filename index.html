@@ -4,6 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>F1 Racing ML - Neural Network Evolution</title>
+  <meta name="description" content="Cars learn to drive on 9 tracks by mutation and selection alone, live in the browser.">
+  <link rel="canonical" href="https://race.jafdl.com/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23FF9030'/%3E%3Cpath d='M6 6h10v10H6zM16 16h10v10H16z' fill='%23000'/%3E%3C/svg%3E">
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -177,6 +180,18 @@
     .status-ok { color: rgba(90, 255, 150, 0.95); }
     .status-warn { color: rgba(255, 210, 110, 0.95); }
     .status-error { color: rgba(255, 120, 120, 0.95); }
+    .panel-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      margin-top: 8px;
+      font-size: 11px;
+    }
+    .panel-links a {
+      color: rgba(150, 180, 220, 0.9);
+      text-underline-offset: 3px;
+    }
+    .panel-links a:hover { color: rgba(255, 200, 130, 1); }
   </style>
 </head>
 <body>
@@ -248,6 +263,11 @@
     </div>
 
     <div id="status-msg" class="status-msg" aria-live="polite"></div>
+    <div class="panel-links">
+      <a href="https://lab.jafdl.com">More simulations</a>
+      <a href="https://github.com/aifriend/f1-neuroevolution">Code</a>
+      <a href="https://jafdl.com" rel="author">Jose Lopez</a>
+    </div>
   </div>
 
   <button class="toggle-btn" id="toggle-panel">Settings</button>
